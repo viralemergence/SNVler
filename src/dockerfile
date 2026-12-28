@@ -3,13 +3,14 @@ FROM continuumio/miniconda3
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN conda create -n snvler python=3.11 -y && \
-    conda install -n snvler -c conda-forge -c bioconda nanoqc porechop minimap2 samtools ivar -y && \
+    conda install -n snvler -c conda-forge -c bioconda \
+        cxx-compiler zlib minimap2 samtools ivar fastp chopper nanoqc porechop -y && \
     conda clean -afy
 
 WORKDIR /app
 
 COPY . /app
 
-RUN conda run -n snvler python -m pip install .
+RUN conda run -n snvler python -m pip install --no-cache-dir .
 
 ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "snvler", "snvler"]

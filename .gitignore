@@ -4,9 +4,12 @@
 */DS_Store
 __pycache__/
 *.py[cod]
+*.so
+*.pyd
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+tests/
 build/
 dist/
 benchmark_results/

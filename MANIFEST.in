@@ -1,1 +1,9 @@
-include tests/fixtures/*.fastq
+include README.md
+include setup.py
+include src/snvler/_native/native_ext.cpp
+prune tests
+prune examples
+prune test_fastqs
+prune benchmark_results
+prune Results
+global-exclude *.so *.pyd *.pyc __pycache__ .DS_Store

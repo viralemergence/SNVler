@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "snvler"
-version = "0.1.0"
-description = "Nanopore viral genome assembly pipeline with segmented genome support"
+version = "0.2.0"
+description = "Fast platform-aware viral genome assembly pipeline for segmented and non-segmented viruses"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
@@ -19,9 +19,12 @@ dependencies = [
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
+  "Programming Language :: C++",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Bio-Informatics"
 ]
 
@@ -33,6 +36,9 @@ dev = [
 
 [project.scripts]
 snvler = "snvler.cli:main"
+
+[tool.setuptools]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
